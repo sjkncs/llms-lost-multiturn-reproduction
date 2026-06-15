@@ -1,0 +1,24 @@
+# Requirements for llms-lost-multiturn-reproduction
+# llms-lost-multiturn-reproduction 依赖
+
+# Core ML framework / 核心机器学习框架
+torch>=2.0.0
+numpy>=1.24.0
+
+# Configuration / 配置
+pyyaml>=6.0
+
+# LLM API (optional - mock_llm works without) / LLM API（可选 - mock_llm无需此）
+openai>=1.0.0
+transformers>=4.30.0
+
+# Visualization / 可视化
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Progress bars / 进度条
+tqdm>=4.65.0
+
+# Text processing / 文本处理
+nltk>=3.8.0
+rouge-score>=0.1.2

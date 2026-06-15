@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+eggs/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Output
+outputs/
+results/
+*.png
+*.pdf
+*.csv
+!configs/*.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

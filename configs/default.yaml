@@ -1,0 +1,137 @@
+# Evaluation Configuration / 评估配置
+# LLMs Lost in Multi-Turn Conversation / LLM在多轮对话中迷失
+
+# Model configurations / 模型配置
+models:
+  - name: "mock_llm_small"
+    type: "mock"
+    params:
+      base_quality: 0.7       # Base quality score / 基础质量分数
+      degradation_rate: 0.05  # Per-turn degradation / 每轮下降率
+      variance: 0.1           # Response variance / 响应方差
+
+  - name: "mock_llm_medium"
+    type: "mock"
+    params:
+      base_quality: 0.85
+      degradation_rate: 0.03
+      variance: 0.08
+
+  - name: "mock_llm_large"
+    type: "mock"
+    params:
+      base_quality: 0.95
+      degradation_rate: 0.02
+      variance: 0.05
+
+  # Uncomment for real API models / 取消注释使用真实API模型
+  # - name: "gpt-4"
+  #   type: "openai"
+  #   params:
+  #     model: "gpt-4"
+  #     temperature: 0.7
+  #     max_tokens: 1024
+
+# Task configurations / 任务配置
+tasks:
+  - name: "summarization"
+    description: "Text summarization / 文本摘要"
+    enabled: true
+    single_turn_samples: 100
+    multi_turn_configs:
+      - turns: 2
+        samples: 50
+      - turns: 4
+        samples: 50
+      - turns: 6
+        samples: 50
+      - turns: 8
+        samples: 50
+
+  - name: "translation"
+    description: "Machine translation / 机器翻译"
+    enabled: true
+    single_turn_samples: 100
+    multi_turn_configs:
+      - turns: 2
+        samples: 50
+      - turns: 4
+        samples: 50
+      - turns: 6
+        samples: 50
+
+  - name: "code_generation"
+    description: "Code generation / 代码生成"
+    enabled: true
+    single_turn_samples: 100
+    multi_turn_configs:
+      - turns: 3
+        samples: 50
+      - turns: 5
+        samples: 50
+      - turns: 7
+        samples: 50
+
+  - name: "question_answering"
+    description: "Question answering / 问答"
+    enabled: true
+    single_turn_samples: 100
+    multi_turn_configs:
+      - turns: 2
+        samples: 50
+      - turns: 4
+        samples: 50
+      - turns: 6
+        samples: 50
+
+  - name: "creative_writing"
+    description: "Creative writing / 创意写作"
+    enabled: true
+    single_turn_samples: 50
+    multi_turn_configs:
+      - turns: 3
+        samples: 30
+      - turns: 5
+        samples: 30
+
+  - name: "data_extraction"
+    description: "Structured data extraction / 结构化数据提取"
+    enabled: true
+    single_turn_samples: 100
+    multi_turn_configs:
+      - turns: 2
+        samples: 50
+      - turns: 4
+        samples: 50
+      - turns: 6
+        samples: 50
+
+# Scoring configurations / 评分配置
+scoring:
+  # Number of runs for variance estimation / 方差估计的运行次数
+  n_runs: 5
+
+  # Metrics to compute / 要计算的指标
+  metrics:
+    - "aptitude"        # Mean performance / 平均性能
+    - "unreliability"   # Variance across runs / 跨运行方差
+    - "degradation"     # Multi-turn vs single-turn ratio / 多轮vs单轮比率
+
+# Failure mode analysis / 失败模式分析
+failure_analysis:
+  enabled: true
+  categories:
+    - "early_assumption"
+    - "wrong_turn_no_recovery"
+    - "context_dilution"
+  sample_size: 50   # Samples to annotate per task / 每任务标注样本数
+
+# Output configurations / 输出配置
+output:
+  results_dir: "results"
+  plots_dir: "results/plots"
+  reports_dir: "results/reports"
+  log_level: "INFO"
+
+  # Report format / 报告格式
+  report_format: "markdown"  # or "json" / 或"json"
